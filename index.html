@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dream Villa VR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.min.js"></script>
+
+  <script src="https://unpkg.com/aframe-water-shader/dist/aframe-water-shader.min.js"></script>
+
+</head>
+
+<body>
+<a-scene shadow="type: pcfsoft" vr-mode-ui="enabled: true">
+
+  <!-- ================= ASSETS ================= -->
+  <a-assets>
+    <a-asset-item id="houseModel" src="assets/models/house.glb"></a-asset-item>
+    <a-asset-item id="carModel" src="assets/models/car.glb"></a-asset-item>
+    <a-asset-item id="streetLightModel" src="assets/models/streetlight.glb"></a-asset-item>
+    <a-asset-item id="gardenLightModel" src="assets/models/garden.glb"></a-asset-item>
+    <a-asset-item id="treeModel" src="assets/models/tree.glb"></a-asset-item>
+
+    <img id="groundTexture" src="assets/textures/ground.jpg">
+    <img id="skyTexture" src="assets/textures/nighty.jpg">
+  </a-assets>
+
+
+
+  <!-- ================= LIGHTING ================= -->
+  <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+  <a-entity light="type: directional; intensity: 1.2; castShadow: true" position="5 15 5"></a-entity>
+
+  <a-animation attribute="rotation" to="0 360 0" dur="5000" repeat="indefinite"></a-animation>
+
+  <!-- ================= SKY ================= -->
+  <a-sky src="#skyTexture" rotation="0 180 0"></a-sky>
+
+  <!-- ================= GROUND ================= -->
+  <a-plane rotation="-90 0 0"
+           width="300"
+           height="300"
+           src="#groundTexture"
+           repeat="100 100"
+           shadow="receive: true">
+  </a-plane>
+
+  <!-- ================= HOUSE ================= -->
+  <a-entity gltf-model="#houseModel"
+            position="0 0.05 -20"
+            scale="0.8 0.8 0.8"
+            shadow="cast: true; receive: true">
+  </a-entity>
+
+  <!-- ================= POOL WATER ================= -->
+<a-plane position="16.5 7.31 17.3" rotation="-90 0 0"
+         width="8" height="4"
+         material="shader: water; color: #1E90FF; waveSpeed: 0.1; waveHeight: 0.2; reflectivity: 0.5;">
+</a-plane>
+
+  <!-- ================= CAR ================= -->
+  <a-entity gltf-model="#carModel"
+            position="5.5 0.1 -17"
+            scale="0.04 0.04 0.04"
+            rotation="0 180 0"
+            shadow="cast: true; receive: true">
+  </a-entity>
+
+  <!-- ================= RIGHT SIDE STREET LIGHT ================= -->
+  <a-entity gltf-model="#streetLightModel"
+            position="8 0 -17"
+            scale="0.6 0.6 0.6"
+            rotation="0 90 0"
+            shadow="cast: true; receive: true">
+  </a-entity>
+
+  <a-entity light="type: point; intensity: 1.5; distance: 10; decay: 2; color: #FFD580"
+            position="8 4 -17">
+  </a-entity>
+
+  <!-- ================= TREE ================= -->
+  <a-entity gltf-model="#treeModel"
+            position="-8 0 -13.4"
+            scale="0.003 0.003 0.003"
+            rotation="0 45 0"
+            shadow="cast: true; receive: true">
+  </a-entity>
+
+  <!-- ================= GARDEN LIGHTS ================= -->
+  <a-entity gltf-model="#gardenLightModel"
+            position="-8 0 -13.4"
+            scale="0.07 0.07 0.07"
+            shadow="cast: true; receive: true">
+  </a-entity>
+  <a-entity light="type: point; intensity: 1.5; distance: 5; color: #FFD580"
+            position="-8 0.4 -13.4">
+  </a-entity>
+
+  <a-entity gltf-model="#gardenLightModel"
+            position="-0.5 0 -13.4"
+            scale="0.07 0.07 0.07"
+            shadow="cast: true; receive: true">
+  </a-entity>
+  <a-entity light="type: point; intensity: 1.5; distance: 5; color: #FFD580"
+            position="-0.5 0.4 -13.4">
+  </a-entity>
+
+  <!-- ================= CAMERA RIG ================= -->
+  <a-entity id="cameraRig"
+            position="0 1.6 -8"
+            movement-controls="speed: 0.15">
+    <a-camera 
+        wasd-controls="acceleration: 120"
+        look-controls="pointerLockEnabled: true; mouseWheelEnabled: false">
+      <a-cursor></a-cursor>
+    </a-camera>
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
